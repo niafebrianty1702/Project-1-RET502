@@ -1,0 +1,39 @@
+# Parameter deteksi + planner. Nilai default sudah disesuaikan dengan robot_sim (kamera di ferrari_bot).
+detector:
+  ros__parameters:
+    use_sim_time: true
+    image_topic: /camera/image_raw
+    world_frame: map
+    camera_frame: camera_link
+    hfov_deg: 103.1            # horizontal_fov 1.8 rad di URDF (dipakai kalau /camera/camera_info belum masuk)
+    box_height: 0.5            # tinggi kotak (course.BOX_SIZE z)
+    max_range: 4.5             # abaikan pengamatan lebih jauh dari ini (estimasi makin kasar)
+    min_range: 0.7
+    min_area: 80                 # bantu objek hijau kecil/jauh tetap muncul
+    confirm_n: 3               # objek baru dianggap sah setelah terlihat 3x
+    assoc_dist: 0.5
+    # Rentang HSV [Hlo,Slo,Vlo,Hhi,Shi,Vhi] (OpenCV H 0-179). Hapus tanda # untuk menimpa bawaan di detect_core.py:
+    hsv_green: [55, 180, 35, 62, 255, 255]     # bola hijau
+    hsv_gbox:  [63, 125, 35, 78, 255, 255]     # kotak hijau
+    # hsv_red:   [0, 150, 35, 6, 255, 255, 174, 150, 35, 179, 255, 255]
+    # hsv_blue:  [108, 150, 35, 118, 255, 255]
+planner:
+  ros__parameters:
+    use_sim_time: true
+    world_frame: map
+    base_frame: base_footprint
+    speed: 0.5
+    w_max: 1.5
+    lookahead: 1.1
+    start_delay: 3.0
+    goal_spacing: 2.0
+    goal_reach: 0.7
+    horizon_goals: 4
+    resolution: 0.25
+    robot_radius: 0.65         # radius efektif untuk inflasi/larangan sel pada grid
+    safe_distance: 1.5         # penalti biaya mulai terasa dekat jarak ini
+    clearance_weight: 8.0      # semakin tinggi, A* makin menghindari area dekat rintangan
+    replan_period: 1.0         # hitung ulang jalur (detik); jangan diubah sebelum mengamati /plan
+    use_course_prior: false    # true = tahu semua bola/kotak dari course.py; hanya pembanding
+    use_scan_safety: false     # true = berhenti jika LiDAR depan melihat objek terlalu dekat
+    scan_stop_distance: 0.75
